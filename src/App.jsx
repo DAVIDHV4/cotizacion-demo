@@ -289,7 +289,7 @@ function App() {
     <div className="min-h-screen bg-slate-100 pb-10 font-sans">
       <div className="max-w-md mx-auto bg-white min-h-screen shadow-xl">
         <div className="bg-amber-500 text-amber-950 text-center text-xs font-bold py-2 px-3">
-          ⚠️ VERSIÓN DEMO — Datos de ejemplo. No usar información real.
+          ⚠️ VERSIÓN DEMO — Datos de ejemplo. No se usó información real.
         </div>
         <div className="bg-orange-600 p-4 text-white text-center shadow-md flex justify-between items-center">
           <div>
