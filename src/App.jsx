@@ -3,31 +3,13 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
 const DB_CLIENTES = [
-  { local: "LA LEÑA TUPAC", ruc: "20486441713", razon: "LA LEÑA S.A.C." },
-  { local: "LA LEÑA HABICH", ruc: "20486441713", razon: "LA LEÑA S.A.C." },
-  { local: "LA LEÑA LA MOLINA", ruc: "20486441713", razon: "LA LEÑA S.A.C." },
-  { local: "LA LEÑA COMAS", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA BOLIVAR", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA COLONIAL", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA JR UNION", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA LOS OLIVOS", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA MALL STA ANITA", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA SAN BORJA", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA BELLAVISTA", ruc: "20486765454", razon: "AC INVERSIONES INTERNACIONALES S.A.C." },
-  { local: "LA LEÑA SAN MIGUEL", ruc: "20544782755", razon: "CASA HUERTA CLUB S.A.C." },
-  { local: "LA LEÑA LA MARINA", ruc: "20544782755", razon: "CASA HUERTA CLUB S.A.C." },
-  { local: "LA LEÑA SJL PROCERES", ruc: "20547487011", razon: "NEGOCIOS HEFZIBA S.A.C." },
-  { local: "LA LEÑA MALL SJL", ruc: "20547487011", razon: "NEGOCIOS HEFZIBA S.A.C." },
-  { local: "LA LEÑA CAVENECIA", ruc: "20547487011", razon: "NEGOCIOS HEFZIBA S.A.C." },
-  { local: "LA LEÑA LAMPA", ruc: "10471747691", razon: "VICTOR ENRIQUE ADVINCULA CANCHAN" },
-  { local: "LA LEÑA TAMBO HUANCAYO", ruc: "10471747691", razon: "VICTOR ENRIQUE ADVINCULA CANCHAN" },
-  { local: "LA LEÑA ROYAL HUANCAYO", ruc: "20486014645", razon: "A&C INVERSIONES S.A.C." },
-  { local: "LA LEÑA BREÑA HUANCAYO", ruc: "20486014645", razon: "A&C INVERSIONES S.A.C." },
-  { local: "LA LEÑA SAN CARLOS HUANCAYO", ruc: "20486014645", razon: "A&C INVERSIONES S.A.C." },
-  { local: "LA LEÑA PARQUE HUANCAYO", ruc: "20486014645", razon: "A&C INVERSIONES S.A.C." },
-  { local: "PAN ATELIER MIRAFLORES", ruc: "20601598001", razon: "ARTISAN BREAD S.A.C." },
-  { local: "PAN ATELIER BOLIVAR", ruc: "20601598001", razon: "ARTISAN BREAD S.A.C." },
-  { local: "PAN ATELIER BOCATTA", ruc: "20601598001", razon: "ARTISAN BREAD S.A.C." }
+  { local: "CLIENTE DEMO - SEDE NORTE", ruc: "20000000001", razon: "EMPRESA EJEMPLO S.A.C." },
+  { local: "CLIENTE DEMO - SEDE SUR", ruc: "20000000001", razon: "EMPRESA EJEMPLO S.A.C." },
+  { local: "CLIENTE DEMO - SEDE CENTRO", ruc: "20000000002", razon: "NEGOCIOS DEMO E.I.R.L." },
+  { local: "CLIENTE DEMO - SEDE ESTE", ruc: "20000000002", razon: "NEGOCIOS DEMO E.I.R.L." },
+  { local: "RESTAURANTE EJEMPLO 1", ruc: "20000000003", razon: "INVERSIONES MUESTRA S.A.C." },
+  { local: "RESTAURANTE EJEMPLO 2", ruc: "20000000003", razon: "INVERSIONES MUESTRA S.A.C." },
+  { local: "PANADERIA EJEMPLO", ruc: "20000000004", razon: "ALIMENTOS DEMO S.A.C." }
 ];
 
 const PALABRAS_RAPIDAS = ["PINTADO", "LIJADO", "SUMINISTRO", "INSTALACIÓN", "DESMONTAJE", "RESANE", "MANTENIMIENTO", "LIMPIEZA"];
@@ -46,17 +28,17 @@ function useStickyState(defaultValue, key) {
 function App() {
   const [cliente, setCliente] = useStickyState({ local: '', ruc: '', razonSocial: '' }, 'clienteData');
   const [modoManual, setModoManual] = useState(false);
-  const [numeroCotizacion, setNumeroCotizacion] = useStickyState(92, 'numCotizacion'); 
+  const [numeroCotizacion, setNumeroCotizacion] = useStickyState(1, 'numCotizacion');
   const [fecha, setFecha] = useStickyState('', 'fechaCot');
-  
+
   const [diasEjecucion, setDiasEjecucion] = useStickyState('02', 'diasEjec');
   const [numTrabajadores, setNumTrabajadores] = useStickyState('03', 'numTrab');
 
   const [items, setItems] = useStickyState([], 'itemsLista');
   const [nuevoItem, setNuevoItem] = useState({ desc: '', costo: '' });
 
-  const [baseImponible, setBaseImponible] = useStickyState('', 'baseImpManual'); 
-  const [igvManual, setIgvManual] = useStickyState('', 'igvManual'); 
+  const [baseImponible, setBaseImponible] = useStickyState('', 'baseImpManual');
+  const [igvManual, setIgvManual] = useStickyState('', 'igvManual');
   const [totalManoObra, setTotalManoObra] = useStickyState('', 'totalManoObraManual');
 
   const [materiales, setMateriales] = useStickyState([], 'matLista');
@@ -153,11 +135,11 @@ function App() {
 
       doc.setFontSize(14);
       doc.setFont(undefined, 'bold');
-      doc.text('HUARCAYA JANJE EDUARDO EMILIO', 105, yPos, null, null, 'center');
+      doc.text('TÉCNICO DEMOSTRACIÓN E.I.R.L.', 105, yPos, null, null, 'center');
       yPos += 6;
       doc.setFontSize(11);
       doc.setFont(undefined, 'normal');
-      doc.text('RUC 10081587677', 105, yPos, null, null, 'center');
+      doc.text('RUC 20000000000', 105, yPos, null, null, 'center');
       yPos += 10;
       doc.setFont(undefined, 'bold');
       doc.text(`COTIZACION 00${numeroCotizacion}`, margenIzq, yPos);
@@ -167,11 +149,11 @@ function App() {
       yPos += 5;
       doc.setFont(undefined, 'normal');
       doc.setFontSize(10);
-      doc.text('NOMBRE:  EDUARDO HUARCAYA', margenIzq, yPos);
+      doc.text('NOMBRE:  TÉCNICO DEMO', margenIzq, yPos);
       yPos += 5;
-      doc.text('N° DE CELULAR:  985956450', margenIzq, yPos);
+      doc.text('N° DE CELULAR:  999000111', margenIzq, yPos);
       yPos += 5;
-      doc.text('CORREO:  LALO_DAVID12@HOTMAIL.COM', margenIzq, yPos);
+      doc.text('CORREO:  demo@ejemplo.com', margenIzq, yPos);
       yPos += 5;
       const localLines = doc.splitTextToSize(`LOCAL: ${cliente.local}`, 180);
       doc.text(localLines, margenIzq, yPos);
@@ -182,7 +164,7 @@ function App() {
       doc.text(razonSocialLines, margenIzq, yPos);
       yPos += (razonSocialLines.length * 5);
 
-      yPos += 2; 
+      yPos += 2;
       autoTable(doc, {
         startY: yPos,
         head: [['ITEM', 'DESCRIPCION DEL TRABAJO', 'COSTO']],
@@ -196,13 +178,13 @@ function App() {
 
       let finalY = doc.lastAutoTable.finalY;
       if (finalY + 25 > pageHeight - 20) { doc.addPage(); finalY = 20; }
-      
+
       yPos = finalY + 5;
       doc.setFontSize(10);
       doc.text(`BASE IMPONIBLE`, 120, yPos);
       doc.text(`S/ ${parseFloat(baseImponible || 0).toFixed(2)}`, 190, yPos, null, null, 'right');
       yPos += 5;
-      doc.text(`IGV (18%)`, 120, yPos); 
+      doc.text(`IGV (18%)`, 120, yPos);
       doc.text(`S/ ${parseFloat(igvManual || 0).toFixed(2)}`, 190, yPos, null, null, 'right');
       yPos += 5;
       doc.setFont(undefined, 'bold');
@@ -265,11 +247,11 @@ function App() {
       yPos += 5;
       doc.text(`ABONAR EN:`, margenIzq, yPos);
       yPos += 5;
-      doc.text(`BANCO: CONTINENTAL`, margenIzq, yPos);
+      doc.text(`BANCO: BANCO DEMO`, margenIzq, yPos);
       yPos += 5;
-      doc.text(`N° DE CUENTA: 001103190200249873`, margenIzq, yPos);
+      doc.text(`N° DE CUENTA: 000000000000000000`, margenIzq, yPos);
       yPos += 5;
-      doc.text(`CCI: 01131900020024987317`, margenIzq, yPos);
+      doc.text(`CCI: 00000000000000000000`, margenIzq, yPos);
 
       const fileName = `Cotizacion_${numeroCotizacion}.pdf`;
       let compartidoExitoso = false;
@@ -306,10 +288,13 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-100 pb-10 font-sans">
       <div className="max-w-md mx-auto bg-white min-h-screen shadow-xl">
+        <div className="bg-amber-500 text-amber-950 text-center text-xs font-bold py-2 px-3">
+          ⚠️ VERSIÓN DEMO — Datos de ejemplo. No usar información real.
+        </div>
         <div className="bg-orange-600 p-4 text-white text-center shadow-md flex justify-between items-center">
           <div>
-            <h1 className="text-xl font-bold">COTIZADOR V18</h1>
-            <p className="text-xs">Todo Manual (Base, IGV, Total)</p>
+            <h1 className="text-xl font-bold">COTIZADOR DEMO</h1>
+            <p className="text-xs">Generador de cotizaciones en PDF</p>
           </div>
           <button onClick={limpiarTodo} className="text-xs bg-red-500 p-1 rounded">Borrar</button>
         </div>
@@ -366,26 +351,26 @@ function App() {
                 </div>
                 <div className="flex gap-2"><input type="number" placeholder="COSTO (OPCIONAL)" className="w-1/2 p-2 border rounded text-sm" value={nuevoItem.costo} onChange={e => setNuevoItem({...nuevoItem, costo: e.target.value})} /><button onClick={agregarItem} className="flex-1 bg-gray-700 text-white rounded font-bold">AGREGAR +</button></div>
               </div>
-              
+
               <div className="mt-4 pt-2 border-t">
                  <div className="flex justify-between items-center mb-1">
                     <span className="text-xs font-bold text-gray-600">BASE IMPONIBLE:</span>
-                    <input type="number" placeholder="0" className="w-24 p-2 border border-gray-400 rounded text-right font-bold" 
-                      value={baseImponible} 
-                      onChange={e => setBaseImponible(e.target.value)} 
+                    <input type="number" placeholder="0" className="w-24 p-2 border border-gray-400 rounded text-right font-bold"
+                      value={baseImponible}
+                      onChange={e => setBaseImponible(e.target.value)}
                     />
                  </div>
                  <div className="flex justify-between items-center text-xs text-gray-500 mb-2 px-1">
                     <span className="font-bold">IGV (18%):</span>
-                    <input type="number" placeholder="0" className="w-24 p-1 border border-gray-300 rounded text-right text-xs" 
-                      value={igvManual} 
-                      onChange={e => setIgvManual(e.target.value)} 
+                    <input type="number" placeholder="0" className="w-24 p-1 border border-gray-300 rounded text-right text-xs"
+                      value={igvManual}
+                      onChange={e => setIgvManual(e.target.value)}
                     />
                  </div>
                  <div className="flex justify-between items-center text-sm font-bold bg-gray-100 p-1 rounded">
                     <span>TOTAL MANO OBRA:</span>
-                    <input 
-                      type="number" 
+                    <input
+                      type="number"
                       className="w-28 p-1 ml-2 border border-gray-300 rounded text-right font-bold text-gray-800 bg-white"
                       placeholder="0"
                       value={totalManoObra}
@@ -439,7 +424,7 @@ function App() {
               </div>
             </div>
           </section>
-        
+
           <section className="bg-yellow-50 p-3 rounded border border-yellow-200">
              <h3 className="text-xs font-bold text-yellow-800 mb-2">DATOS PARA CONDICIONES COMERCIALES</h3>
              <div className="flex gap-4">
